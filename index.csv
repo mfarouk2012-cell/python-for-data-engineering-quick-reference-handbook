@@ -1,0 +1,126 @@
+page,topic,example,expected,solution,answer
+9,Count what actually arrived,ch01/ex_01_01.py,48 48,ch01/solve_01_01.py,2 48
+10,Add the raw intervals,ch01/ex_01_02.py,4800,ch01/solve_01_02.py,4700
+11,Split the count by meter,ch01/ex_01_03.py,"A 25
+B 23",ch01/solve_01_03.py,"A 1
+B -1"
+13,Name the grain,ch02/ex_02_01.py,48 47,ch02/solve_02_01.py,48 24
+14,Build the expected keys,ch02/ex_02_02.py,"48
+A 0
+B 23",ch02/solve_02_02.py,"48
+A 0
+B 0"
+15,Keep revision outside the key,ch02/ex_02_03.py,"True
+1 2",ch02/solve_02_03.py,"False
+1 2"
+17,Protect a leading zero,ch03/ex_03_01.py,"007 3
+str",ch03/solve_03_01.py,"007 3
+str"
+18,Decode one object per line,ch03/ex_03_02.py,"B 150 1
+A 200 2",ch03/solve_03_02.py,"A 200 2
+B 150 1"
+19,Trace the repeated row,ch03/ex_03_03.py,"[('first', 9), ('first', 48)]",ch03/solve_03_03.py,"[('fix', 2), ('first', 9), ('first', 48)]"
+21,Read by column name,ch04/ex_04_01.py,site 100,ch04/solve_04_01.py,meter 100
+22,Map an optional field,ch04/ex_04_02.py,"007
+unspecified",ch04/solve_04_02.py,"007
+unknown"
+23,Stop a broken delivery,ch04/ex_04_03.py,"fix row 1: missing unit
+(47, 4700)",ch04/solve_04_03.py,"(48, 4950)"
+25,Keep a measured zero,ch05/ex_05_01.py,"A 8 0
+False False",ch05/solve_05_01.py,"A 8 1
+True False"
+26,Keep a rejection reason,ch05/ex_05_02.py,"1 valid
+2 wh",ch05/solve_05_02.py,"1 valid
+2 wh"
+27,Check the boundary,ch05/ex_05_03.py,"unit
+timestamp",ch05/solve_05_03.py,"unit
+valid"
+29,Count copies and current rows,ch06/ex_06_01.py,"history 48
+latest 47",ch06/solve_06_01.py,"history 50
+latest 48"
+30,Pick the highest revision,ch06/ex_06_02.py,"[(200, 2)]",ch06/solve_06_02.py,"[(120, 2)]"
+31,Reject a disputed revision,ch06/ex_06_03.py,"revision conflict
+(47, 4700)",ch06/solve_06_03.py,"(47, 4700)"
+33,Draw the day boundary,ch07/ex_07_01.py,"48
+2026-04-01T23:00:00
+True",ch07/solve_07_01.py,"48
+2026-04-02T00:00:00
+True"
+34,Find the missing hour,ch07/ex_07_02.py,"[('B', 17)]",ch07/solve_07_02.py,[]
+35,Look in both directions,ch07/ex_07_03.py,"48 (1, 1, 0)",ch07/solve_07_03.py,"48 (0, 0, 0)"
+37,Test the lookup side,ch08/ex_08_01.py,"[('A', 2)]",ch08/solve_08_01.py,[]
+38,"Explain 7,450 Wh",ch08/ex_08_02.py,"[(72, 7450)]",ch08/solve_08_02.py,"[(72, 7400)]"
+39,Locate an unmatched meter,ch08/ex_08_03.py,"[('B', 24)]",ch08/solve_08_03.py,"[('A', 24)]"
+41,Register a delivery,ch09/ex_09_01.py,"accepted
+[('first',)]
+(47, 4700)",ch09/solve_09_01.py,"accepted
+[('patch',)]
+(2, 350)"
+42,Distinguish a retry from a load,ch09/ex_09_02.py,"replay
+[(1,)]
+[(48,)]",ch09/solve_09_02.py,"accepted
+[(2,)]
+[(96,)]"
+43,Refuse a changed delivery,ch09/ex_09_03.py,"changed delivery
+(47, 4700)",ch09/solve_09_03.py,"replay
+(47, 4700)"
+45,Fill yesterday’s gap,ch10/ex_10_01.py,"[] (48, 4850)",ch10/solve_10_01.py,"[('B', 17)] (47, 4800)"
+46,Apply only the difference,ch10/ex_10_02.py,4850 4950 100,ch10/solve_10_02.py,4850 4830 -20
+47,Replay an older revision,ch10/ex_10_03.py,"(48, 4950)
+[(2,)]",ch10/solve_10_03.py,"(48, 4840)
+[(3,)]"
+49,Commit the pair of changes,ch11/ex_11_01.py,"accepted
+(48, 4950)
+[(2,)]",ch11/solve_11_01.py,"replay
+(48, 4950)
+[(2,)]"
+50,Interrupt the transaction,ch11/ex_11_02.py,"before ledger
+(47, 4700)
+[(1,)]",ch11/solve_11_02.py,"before commit
+(47, 4700)
+[(1,)]"
+51,Retry from known state,ch11/ex_11_03.py,"accepted
+(48, 4950)",ch11/solve_11_03.py,"replay
+(48, 4950)"
+53,Write a candidate file,ch12/ex_12_01.py,"facts.parquet True
+None",ch12/solve_12_01.py,"incomplete day
+None"
+54,Inspect stored types,ch12/ex_12_02.py,"['meter', 'stamp', 'wh', 'rev']
+INTEGER",ch12/solve_12_02.py,"['meter', 'stamp', 'wh', 'rev']
+TIMESTAMP"
+55,Reconcile every saved row,ch12/ex_12_03.py,"48
+True",ch12/solve_12_03.py,"47
+False"
+57,Name each candidate separately,ch13/ex_13_01.py,"False
+True",ch13/solve_13_01.py,"True
+True"
+58,Keep the old snapshot visible,ch13/ex_13_02.py,"True
+(48, 5000)",ch13/solve_13_02.py,"False
+(48, 5000)"
+59,Resolve the pointer once,ch13/ex_13_03.py,"200
+250",ch13/solve_13_03.py,"200
+175"
+61,Separate two event days,ch14/ex_14_01.py,"(48, 4950)
+(48, 4800)",ch14/solve_14_01.py,"(48, 4950)
+(0, 0)"
+62,Repair only the target day,ch14/ex_14_02.py,"True
+True",ch14/solve_14_02.py,"True
+True"
+63,Compare with a full rebuild,ch14/ex_14_03.py,"2026-04-01 True
+2026-04-02 True",ch14/solve_14_03.py,"2026-04-02 True
+2026-04-01 True"
+65,Defeat a count check,ch15/ex_15_01.py,"(48, 4950)
+(1, 0, 1)",ch15/solve_15_01.py,"(48, 5050)
+(1, 0, 1)"
+66,Catch offsetting errors,ch15/ex_15_02.py,"(0, 0, 0) (48, 4950)
+False",ch15/solve_15_02.py,"(0, 0, 0) (48, 4950)
+True"
+67,Test arrival order,ch15/ex_15_03.py,True,ch15/solve_15_03.py,"(2, 350)
+False"
+69,Make a release decision,ch16/ex_16_01.py,Release 48,ch16/solve_16_01.py,"Hold [('B', 17)]"
+70,Recover a stopped export,ch16/ex_16_02.py,"True
+True 48",ch16/solve_16_02.py,"False
+True 48"
+71,Hand the file to another reader,ch16/ex_16_03.py,"A 24 2500
+B 24 2450",ch16/solve_16_03.py,"B 24 2450
+A 24 2500"
